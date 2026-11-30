@@ -23,6 +23,11 @@ A user, `CyberJunkie`, on host `DESKTOP-887GK2L` performed suspicious activity. 
 ## Findings
 
 ### 1. Initial logon (Security, Event ID 4624)
+
+![Logon event 4624](./images/01-logon-4624.png)
+
+![Logon event 4624 details](./images/01-logon-4624-2.png)
+
 | Field | Value |
 |---|---|
 | Time (UTC) | 2023-03-27 14:37:09 |
@@ -33,6 +38,15 @@ A user, `CyberJunkie`, on host `DESKTOP-887GK2L` performed suspicious activity. 
 The first successful interactive logon. This logon ID ties later events to the same session.
 
 ### 2. Offensive tool downloaded and detected (Defender, Event IDs 1116 / 1117)
+
+![Defender detection 1116](./images/02-defender-detection-1116.png)
+
+![Defender detection 1116 details](./images/02-defender-detection-1116-2.png)
+
+![Defender action 1117](./images/03-defender-action-1117.png)
+
+![Defender action 1117 details](./images/03-defender-action-1117-2.png)
+
 | Field | Value |
 |---|---|
 | Detected (UTC) | 2023-03-27 14:42:34 |
@@ -44,6 +58,13 @@ The first successful interactive logon. This logon ID ties later events to the s
 **SharpHound** is the data collector for BloodHound, used to map Active Directory users, groups and attack paths. The 1117 event records a quarantine attempt, but with error `0x80508023` ("could not find the malware"). The file may already have been removed or moved by the time Defender acted.
 
 ### 3. Firewall rule added (Firewall, Event ID 2004)
+
+![Firewall rule 2004](./images/04-firewall-rule-2004.png)
+
+![Firewall rule 2004 details](./images/04-firewall-rule-2004-2.png)
+
+![Firewall rule 2004 details](./images/04-firewall-rule-2004-3.png)
+
 | Field | Value |
 |---|---|
 | Time (UTC) | 2023-03-27 14:44:43 |
@@ -58,6 +79,11 @@ The first successful interactive logon. This logon ID ties later events to the s
 This rule allows outbound TCP traffic to port 4444, the default Metasploit listener port. It was created through the Firewall management console. This is preparation for a command-and-control (C2) callback.
 
 ### 4. Audit policy changed (Security, Event ID 4719)
+
+![Audit policy 4719](./images/05-audit-policy-4719.png)
+
+![Audit policy 4719 details](./images/05-audit-policy-4719-2.png)
+
 | Field | Value |
 |---|---|
 | Time (UTC) | 2023-03-27 14:50:03 |
@@ -69,6 +95,11 @@ The event is logged under SYSTEM (`S-1-5-18`), as Windows does for policy change
 **Key link:** *Other Object Access Events* is the subcategory that audits scheduled task creation (4698). Enabling it is why the next event was recorded.
 
 ### 5. Scheduled task created for persistence (Security, Event ID 4698)
+
+![Scheduled task 4698](./images/06-scheduled-task-4698.png)
+
+![Scheduled task 4698 XML](./images/06-scheduled-task-4698-2.png)
+
 | Field | Value |
 |---|---|
 | Time (UTC) | 2023-03-27 14:51:21 |
@@ -82,6 +113,11 @@ A user-created daily task running a PowerShell script from the Desktop. This is 
 *Note:* the task's registration date shows 07:51 local time against 14:51 UTC, which suggests the host clock was set to UTC−7.
 
 ### 6. PowerShell command executed (PowerShell Operational, Event ID 4104)
+
+![PowerShell 4104](./images/07-powershell-4104.png)
+
+![PowerShell 4104 details](./images/07-powershell-4104-2.png)
+
 | Field | Value |
 |---|---|
 | Time (UTC) | 2023-03-27 14:58:33 |
@@ -90,6 +126,13 @@ A user-created daily task running a PowerShell script from the Desktop. This is 
 The user calculated the MD5 hash of the same script that the scheduled task runs.
 
 ### 7. Event log cleared (System, Event ID 104)
+
+![Log cleared 104](./images/08-log-cleared-104.png)
+
+![Log cleared 104 details](./images/08-log-cleared-104-2.png)
+
+![Log cleared 104 details](./images/08-log-cleared-104-3.png)
+
 | Field | Value |
 |---|---|
 | Time (UTC) | 2023-03-27 15:01:56 |
