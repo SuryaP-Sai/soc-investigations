@@ -95,6 +95,7 @@ This rule allows outbound TCP traffic to port 4444, the default Metasploit liste
 | Changes | Success Added |
 
 The event is logged under SYSTEM (`S-1-5-18`), as Windows does for policy changes, so I attributed it by timing within CyberJunkie's session.
+
 **Key link:** *Other Object Access Events* is the subcategory that audits scheduled task creation (4698). Enabling it is why the next event was recorded.
 
 ### 5. Scheduled task created for persistence (Security, Event ID 4698)
