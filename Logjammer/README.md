@@ -1,8 +1,11 @@
 # HTB Sherlock: Logjammer — Windows Event Log Investigation
 
 **Platform:** Hack The Box (Sherlock, Easy, Retired)
+
 **Category:** DFIR / SOC Analysis
+
 **Tools:** Windows Event Viewer (filtering, XML view), PowerShell `Get-WinEvent`
+
 **Evidence:** `Security.evtx`, `System.evtx`, `Windows PowerShell Operational.evtx`, `Windows Defender Operational.evtx`, `Windows Firewall.evtx`
 
 ---
