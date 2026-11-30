@@ -101,6 +101,27 @@ The user cleared the firewall log, which is where the C2 rule from step 3 was re
 
 ---
 
+## IOCs
+
+| Type | Value |
+|---|---|
+| Host | DESKTOP-887GK2L |
+| User | CyberJunkie (S-1-5-21-3393683511-3463148672-371912004-1001) |
+| Firewall rule | Metasploit C2 Bypass (outbound TCP, remote port 4444) |
+| Scheduled task | \HTB-AUTOMATION |
+| File | C:\Users\CyberJunkie\Desktop\Automation-HTB.ps1 |
+| File | C:\Users\CyberJunkie\Downloads\SharpHound-v1.1.0.zip |
+| Email (task argument) | cyberjunkie@hackthebox.eu |
+
+## Response
+
+- Disable or contain the CyberJunkie account and isolate DESKTOP-887GK2L.
+- Remove the "Metasploit C2 Bypass" firewall rule and the HTB-AUTOMATION scheduled task.
+- Collect and analyse Automation-HTB.ps1 (hash, contents) before deletion.
+- Confirm SharpHound was quarantined and check for execution or AD enumeration from this host.
+- Review network logs for outbound connections to port 4444.
+- Restore audit policy to baseline and forward logs to a SIEM so local clearing can't remove evidence.
+
 ## Attack timeline (UTC, 2023-03-27)
 
 | Time | Event | Source |
