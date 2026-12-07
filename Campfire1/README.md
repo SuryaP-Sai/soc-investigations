@@ -56,7 +56,7 @@ Any authenticated domain user can request a Kerberos service ticket (TGS) for an
 | Path | **C:\Users\alonzo.spire\Downloads\powerview.ps1** |
 | Content | PowerSploit **PowerView.ps1** (logged across 20 script blocks) |
 
-![PowerShell 4104 PowerView](images/02-ps-4104-powerview.png)
+![PowerShell 4104 PowerView](images/02-ps-4104-powerview_1.png)
 
 
 PowerView is used to enumerate AD objects, including users with SPNs (Kerberoastable accounts) and abusable ACLs.
