@@ -12,6 +12,7 @@ Hands-on blue team investigations, written up as SOC case reports with timelines
 | 2 | [Logjammer – Windows Event Log Tampering & Persistence](Logjammer/README.md) | Hack The Box Sherlocks | Windows Endpoint | Event Viewer, Security/System/Firewall/Defender/PowerShell log analysis, persistence & defence-evasion detection, MITRE ATT&CK mapping |
 | 3 | [Campfire-1 – Kerberoasting Detection](Campfire1/) | Hack The Box Sherlocks | Active Directory | Event Viewer, DC 4769, PowerShell 4104, Prefetch (PECmd), MITRE ATT&CK |
 | 4 | [Campfire-2 – AS-REP Roasting Detection](Campfire2/) | Hack The Box Sherlocks | Active Directory | Event Viewer, DC 4768/4769, IP pivoting, MITRE ATT&CK |
+| 5 | [Brutus – Linux SSH Brute Force & Backdoor Account](Brutus/README.md) | Hack The Box Sherlocks | Linux Endpoint | auth.log & wtmp correlation (utmpdump), grep/awk, session tracking by sshd PID, persistence & sudo abuse detection, Python triage tool, MITRE ATT&CK |
 
 ## Method
 Every case follows the same structure: summary → investigation steps → evidence → IOCs → ATT&CK mapping → timeline → response → lessons learned.
